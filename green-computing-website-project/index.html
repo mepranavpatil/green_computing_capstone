@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Computing Capstone | Energy-Efficient Data Centers</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #0d9488;
+            --bg-light: #f8faf9;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+        }
+
+        /* Consistent section spacing */
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Unified card style */
+        .card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Consistent badge style */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: #ecfdf5;
+            color: var(--primary);
+        }
+
+        /* Section title style */
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        /* Icon container */
+        .icon-box {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .icon-box-lg {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+        }
+
+        /* Tag style */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: #f3f4f6;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-scrolled .nav-link {
+            color: var(--text-secondary);
+        }
+
+        .nav-scrolled .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Smooth fade in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress bar style */
+        .progress-bar {
+            height: 0.5rem;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 9999px;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Hero gradient */
+        .hero-bg {
+            background: linear-gradient(135deg, #065f46 0%, #047857 50%, #0f766e 100%);
+        }
+
+        /* Metric card */
+        .metric-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Region card */
+        .region-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .region-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center">
+                        <i class="fas fa-leaf text-white"></i>
+                    </div>
+                    <span class="font-semibold text-white text-lg nav-brand">GreenDC</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#introduction" class="nav-link">Introduction</a>
+                    <a href="#practices" class="nav-link">Practices</a>
+                    <a href="#regions" class="nav-link">Regions</a>
+                    <a href="#metrics" class="nav-link">Metrics</a>
+                    <a href="#trends" class="nav-link">Trends</a>
+                    <a href="#references" class="nav-link">References</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#introduction" class="block text-gray-700 hover:text-emerald-600 py-2">Introduction</a>
+                <a href="#practices" class="block text-gray-700 hover:text-emerald-600 py-2">Practices</a>
+                <a href="#regions" class="block text-gray-700 hover:text-emerald-600 py-2">Regions</a>
+                <a href="#metrics" class="block text-gray-700 hover:text-emerald-600 py-2">Metrics</a>
+                <a href="#trends" class="block text-gray-700 hover:text-emerald-600 py-2">Trends</a>
+                <a href="#references" class="block text-gray-700 hover:text-emerald-600 py-2">References</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center relative pt-16">
+        <div class="max-w-6xl mx-auto px-6 py-20">
+            <div class="max-w-3xl">
+                <div class="badge bg-white/15 text-white border border-white/20 mb-6">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    Capstone Project 2026
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Survey of Best Energy-Efficient Practices in Data Centers
+                </h1>
+                
+                <p class="text-lg md:text-xl text-white/80 mb-10 leading-relaxed max-w-2xl">
+                    Exploring sustainable solutions and innovative technologies powering the world's greenest data centers across the globe.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#introduction" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-emerald-700 font-semibold hover:bg-gray-50 transition-colors">
+                        <span>Explore Research</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#metrics" class="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
+                        <span>View Metrics</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+                    <div class="text-3xl font-bold text-white mb-1">70+</div>
+                    <div class="text-sm text-white/70">TWh Saved Annually</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+                    <div class="text-3xl font-bold text-white mb-1">40%</div>
+                    <div class="text-sm text-white/70">Efficiency Gain</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+                    <div class="text-3xl font-bold text-white mb-1">100+</div>
+                    <div class="text-sm text-white/70">Green Data Centers</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/10">
+                    <div class="text-3xl font-bold text-white mb-1">2030</div>
+                    <div class="text-sm text-white/70">Carbon Neutral Goal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <div class="w-6 h-10 rounded-full border-2 border-white/30 flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-white/60 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introduction" class="bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="badge mb-6">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Introduction
+                    </div>
+                    
+                    <h2 class="section-title">
+                        Why Energy Efficiency Matters
+                    </h2>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        Data centers are the backbone of our digital world, powering everything from cloud services to AI applications. However, they consume approximately <strong class="text-emerald-600">1-2% of global electricity</strong>, with projections showing continued growth.
+                    </p>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        Implementing energy-efficient practices is not just an environmental imperative—it's a business necessity that reduces costs and meets regulatory requirements.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="card p-4 flex items-center space-x-4">
+                            <div class="icon-box">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-800">200+ TWh</div>
+                                <div class="text-sm text-gray-500">Annual Usage</div>
+                            </div>
+                        </div>
+                        <div class="card p-4 flex items-center space-x-4">
+                            <div class="icon-box">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-800">0.3%</div>
+                                <div class="text-sm text-gray-500">Global CO₂</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-8 border border-emerald-100">
+                        <div class="text-center">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-server text-white text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Modern Data Center</h3>
+                            <p class="text-gray-600 mb-6">Sustainable Infrastructure for the Future</p>
+                            
+                            <div class="space-y-4 text-left">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-check-circle text-emerald-500"></i>
+                                    <span class="text-gray-700">Renewable energy powered</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-check-circle text-emerald-500"></i>
+                                    <span class="text-gray-700">Advanced cooling systems</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-check-circle text-emerald-500"></i>
+                                    <span class="text-gray-700">Heat recovery integration</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-check-circle text-emerald-500"></i>
+                                    <span class="text-gray-700">AI-optimized operations</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Practices Section -->
+    <section id="practices" class="bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <div class="badge mx-auto mb-6">
+                    <i class="fas fa-globe mr-2"></i>
+                    Global Practices
+                </div>
+                <h2 class="section-title">Energy-Efficient Technologies</h2>
+                <p class="section-subtitle">
+                    Cutting-edge technologies being implemented in data centers worldwide.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Free Cooling -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-wind text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Free Cooling</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Utilizing outside air or water sources for cooling when ambient temperatures are low, reducing mechanical refrigeration needs.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Air-side</span>
+                        <span class="tag">Water-side</span>
+                        <span class="tag">Economizers</span>
+                    </div>
+                </div>
+
+                <!-- AI-Powered Cooling -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-brain text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">AI-Powered Cooling</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Machine learning algorithms optimize cooling systems in real-time, predicting thermal loads for maximum efficiency.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">DeepMind</span>
+                        <span class="tag">Predictive</span>
+                        <span class="tag">40% Savings</span>
+                    </div>
+                </div>
+
+                <!-- Liquid Cooling -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-water text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Liquid Cooling</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Direct liquid and immersion cooling techniques that are significantly more efficient than air cooling for high-density computing.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Immersion</span>
+                        <span class="tag">Direct-to-Chip</span>
+                        <span class="tag">High Density</span>
+                    </div>
+                </div>
+
+                <!-- Renewable Energy -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-solar-panel text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Renewable Energy</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Powering data centers with solar, wind, and hydroelectric energy. Many tech giants now achieve 100% renewable matching.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Solar</span>
+                        <span class="tag">Wind</span>
+                        <span class="tag">Hydro</span>
+                    </div>
+                </div>
+
+                <!-- Heat Reuse -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-fire text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Heat Reuse</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Capturing waste heat from servers to warm nearby buildings, pools, or integrate into district heating systems.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">District Heating</span>
+                        <span class="tag">Circular Economy</span>
+                    </div>
+                </div>
+
+                <!-- Efficient Power -->
+                <div class="card p-6 fade-in">
+                    <div class="icon-box icon-box-lg mb-5">
+                        <i class="fas fa-battery-full text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Efficient Power Systems</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        High-efficiency UPS systems, modular power distribution, and advanced batteries minimize power conversion losses.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">99% Efficiency</span>
+                        <span class="tag">Modular UPS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- World Regions Section -->
+    <section id="regions" class="bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <div class="badge mx-auto mb-6">
+                    <i class="fas fa-map-marked-alt mr-2"></i>
+                    Regional Practices
+                </div>
+                <h2 class="section-title">Sustainability Across Regions</h2>
+                <p class="section-subtitle">
+                    Each region brings unique approaches based on climate, resources, and regulations.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- USA -->
+                <div class="region-card fade-in">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mr-4">
+                            <span class="text-2xl">🇺🇸</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">United States</h3>
+                            <p class="text-sm text-gray-500">Innovation Hub</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Google's AI-powered cooling achieving 40% energy reduction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Microsoft's underwater data center project (Project Natick)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Meta's 100% renewable energy commitment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Advanced free cooling in Pacific Northwest facilities</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Europe -->
+                <div class="region-card fade-in">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mr-4">
+                            <span class="text-2xl">🇪🇺</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Europe</h3>
+                            <p class="text-sm text-gray-500">Regulatory Leader</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">EU Code of Conduct for Data Centre Energy Efficiency</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">District heating integration in Netherlands & Germany</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Strict PUE targets and carbon pricing mechanisms</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Green hydrogen initiatives for backup power</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Asia-Pacific -->
+                <div class="region-card fade-in">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center mr-4">
+                            <span class="text-2xl">🌏</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Asia-Pacific</h3>
+                            <p class="text-sm text-gray-500">Rapid Growth</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Singapore's Green Data Centre Roadmap & tropical cooling</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Japan's advanced liquid immersion cooling technology</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">China's large-scale renewable energy deployment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Australia's solar-powered data center innovations</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nordic -->
+                <div class="region-card fade-in">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-100 flex items-center justify-center mr-4">
+                            <span class="text-2xl">❄️</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Nordic Region</h3>
+                            <p class="text-sm text-gray-500">Natural Advantage</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Year-round free cooling with cold Nordic climate</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">100% hydroelectric & wind powered facilities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Facebook's Luleå data center with PUE near 1.0</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-3 text-sm"></i>
+                            <span class="text-gray-600">Heat recovery warming thousands of homes</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics Section -->
+    <section id="metrics" class="bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <div class="badge mx-auto mb-6">
+                    <i class="fas fa-chart-line mr-2"></i>
+                    Key Metrics
+                </div>
+                <h2 class="section-title">Measuring Efficiency</h2>
+                <p class="section-subtitle">
+                    Industry-standard metrics to quantify and compare data center efficiency.
+                </p>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="metric-card fade-in">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-emerald-600 font-bold text-xl">PUE</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Power Usage Effectiveness</h3>
+                    <div class="text-4xl font-bold text-emerald-600 mb-2">1.1</div>
+                    <p class="text-sm text-gray-500 mb-4">Industry Best Practice</p>
+                    <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-600">
+                        <span class="font-medium">Formula:</span> Total Facility Energy ÷ IT Equipment Energy
+                    </div>
+                </div>
+
+                <div class="metric-card fade-in">
+                    <div class="w-16 h-16 rounded-full bg-cyan-100 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-cyan-600 font-bold text-xl">WUE</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Water Usage Effectiveness</h3>
+                    <div class="text-4xl font-bold text-cyan-600 mb-2">0.2</div>
+                    <p class="text-sm text-gray-500 mb-4">L/kWh (Best in Class)</p>
+                    <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-600">
+                        <span class="font-medium">Formula:</span> Annual Water Usage ÷ IT Equipment Energy
+                    </div>
+                </div>
+
+                <div class="metric-card fade-in">
+                    <div class="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-teal-600 font-bold text-xl">CUE</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Carbon Usage Effectiveness</h3>
+                    <div class="text-4xl font-bold text-teal-600 mb-2">0.0</div>
+                    <p class="text-sm text-gray-500 mb-4">kgCO₂/kWh (Carbon Neutral)</p>
+                    <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-600">
+                        <span class="font-medium">Formula:</span> CO₂ Emissions ÷ IT Equipment Energy
+                    </div>
+                </div>
+            </div>
+
+            <!-- PUE Comparison -->
+            <div class="card p-8 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-6">PUE Comparison Across Major Companies</h3>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-700 font-medium">Google</span>
+                            <span class="text-emerald-600 font-semibold">1.10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-700 font-medium">Meta</span>
+                            <span class="text-emerald-600 font-semibold">1.11</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-700 font-medium">Microsoft</span>
+                            <span class="text-emerald-600 font-semibold">1.14</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-700 font-medium">AWS</span>
+                            <span class="text-emerald-600 font-semibold">1.20</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-700 font-medium">Industry Average</span>
+                            <span class="text-gray-500 font-semibold">1.58</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-gray-300" style="width: 62%; background: #d1d5db;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits & Future Trends Section -->
+    <section id="trends" class="bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- Benefits -->
+            <div class="mb-20">
+                <div class="text-center mb-12 fade-in">
+                    <div class="badge mx-auto mb-6">
+                        <i class="fas fa-star mr-2"></i>
+                        Benefits
+                    </div>
+                    <h2 class="section-title">Why Go Green?</h2>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="card p-6 text-center fade-in">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-dollar-sign text-emerald-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Cost Savings</h3>
+                        <p class="text-gray-600 text-sm">Up to 40% reduction in operational expenses</p>
+                    </div>
+                    <div class="card p-6 text-center fade-in">
+                        <div class="w-14 h-14 rounded-full bg-cyan-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe-americas text-cyan-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Environmental</h3>
+                        <p class="text-gray-600 text-sm">Significantly reduced carbon footprint</p>
+                    </div>
+                    <div class="card p-6 text-center fade-in">
+                        <div class="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-award text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Compliance</h3>
+                        <p class="text-gray-600 text-sm">Meet strict environmental regulations</p>
+                    </div>
+                    <div class="card p-6 text-center fade-in">
+                        <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-amber-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Reputation</h3>
+                        <p class="text-gray-600 text-sm">Enhanced corporate image & trust</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Trends -->
+            <div>
+                <div class="text-center mb-12 fade-in">
+                    <div class="badge mx-auto mb-6">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Future Trends
+                    </div>
+                    <h2 class="section-title">What's Next?</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Quantum Computing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">New cooling challenges with systems requiring near-absolute zero temperatures.</p>
+                    </div>
+
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Edge Computing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Distributed micro data centers with unique efficiency requirements.</p>
+                    </div>
+
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Autonomous Operations</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">AI-driven self-healing data centers with minimal human intervention.</p>
+                    </div>
+
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Circular Economy</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">100% hardware recycling and complete waste heat utilization.</p>
+                    </div>
+
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-gas-pump"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Green Hydrogen</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Hydrogen fuel cells replacing diesel for clean backup power.</p>
+                    </div>
+
+                    <div class="card p-6 fade-in">
+                        <div class="flex items-center mb-4">
+                            <div class="icon-box mr-4">
+                                <i class="fas fa-satellite"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Space Computing</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm">Experimental orbital data centers utilizing natural space cooling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <div class="badge mx-auto mb-6">
+                    <i class="fas fa-book-open mr-2"></i>
+                    Academic Sources
+                </div>
+                <h2 class="section-title">References & Citations</h2>
+                <p class="section-subtitle">
+                    Peer-reviewed research papers and academic sources that informed this survey.
+                </p>
+            </div>
+
+            <div class="grid gap-4 fade-in">
+                <!-- Reference 1 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [1]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">A Systematic Survey on Energy-Efficient Techniques in Sustainable Cloud Computing</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Bharany, S., Sharma, S., Khalaf, O.I., Abdulsahib, G.M., Al Humaimeedy, A.S., Aldhyani, T.H.H., Maashi, M., & Alkahtani, H.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Cloud Computing</span>
+                                <span class="tag">Energy Efficiency</span>
+                                <span class="tag">Sustainability</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 2 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [2]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Sustainable Energy Data Centres: A Holistic Conceptual Framework for Design and Operations</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Murino, T., Monaco, R., Nielsen, P.S., Liu, X., & Scognamiglio, C.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Framework Design</span>
+                                <span class="tag">Operations</span>
+                                <span class="tag">Sustainable Energy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 3 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [3]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Sustainable Data Centers: A Systematic Review of Technologies and Practices for Carbon Emission Reduction</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Muni, Y. — Independent Researcher, USA
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Carbon Reduction</span>
+                                <span class="tag">Technologies</span>
+                                <span class="tag">Systematic Review</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 4 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [4]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Energy-Saving Practices in Data Centers</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Kanthed, S. — Independent Researcher, USA | <span class="text-emerald-600">ISSN: 2582-7138</span> | Vol. 04, Issue 05, September-October 2023, pp. 1149-1155
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Energy Saving</span>
+                                <span class="tag">Best Practices</span>
+                                <span class="tag">2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 5 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [5]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">A Systematic Review on Effective Energy Utilization Management Strategies in Cloud Data Centers</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Panwar, S.S., Rauthan, M.M.S., & Barthwal, V.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Energy Utilization</span>
+                                <span class="tag">Management Strategies</span>
+                                <span class="tag">Cloud Data Centers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 6 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [6]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Energy-Aware Data Center Management: A Sustainable Approach to Reducing Carbon Footprint</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Rongon, R.K.<sup>a</sup> & Das, K.<sup>b</sup> — <sup>a</sup>Military Institute of Science and Technology, Dhaka, Bangladesh | <sup>b</sup>IUBAT, Dhaka, Bangladesh
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Carbon Footprint</span>
+                                <span class="tag">Data Center Management</span>
+                                <span class="tag">Sustainability</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 7 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [7]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Energy Management for Distributed Carbon-Neutral Data Centers</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Chang, W., Liu, C., Ren, G., & Wan, J.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Carbon-Neutral</span>
+                                <span class="tag">Distributed Systems</span>
+                                <span class="tag">Energy Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 8 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [8]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Modeling Critical Success Factors for Green Energy Integration in Data Centers</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Chountalas, P.T., Chrysikopoulos, S.K., Agoraki, K.K., & Chatzifoti, N.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Green Energy</span>
+                                <span class="tag">Success Factors</span>
+                                <span class="tag">Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 9 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [9]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Green Data Centers: Sustainable Practices for Energy-Efficient IT Infrastructure</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Chidolue, O., Ohenhen, P.E., Umoh, A.A., Ngozichukwu, B., Fafure, A.V., & Ibekwe, K.I. — Memorial University of Newfoundland, University of Nebraska-Lincoln, Texas A&M University, Kenyatta University
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">IT Infrastructure</span>
+                                <span class="tag">Sustainable Practices</span>
+                                <span class="tag">Green Data Centers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 10 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [10]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Enhancing Energy Efficiency in Cloud Data Centers: The Role of Virtualization in Sustainable Computing</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Kenneth, M.H. & Martin, K.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Virtualization</span>
+                                <span class="tag">Sustainable Computing</span>
+                                <span class="tag">Cloud Data Centers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 11 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [11]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">A Comprehensive Survey of Energy-Efficient Computing to Enable Sustainable Massive IoT Networks</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Alsharif, M.H., Kelechi, A.H., Jahid, A., Singla, M.K., Gupta, J., & Geem, Z.W.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">IoT Networks</span>
+                                <span class="tag">Energy-Efficient Computing</span>
+                                <span class="tag">Comprehensive Survey</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 12 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [12]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Designing Green Storage Systems: Techniques for Reducing Energy Footprint in Hyperscale Data Centers</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Devan, A.B. — Independent Researcher, USA
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Green Storage</span>
+                                <span class="tag">Hyperscale</span>
+                                <span class="tag">Energy Footprint</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference 13 -->
+                <div class="card p-5 hover:border-emerald-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">
+                            [13]
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-1">Energy-Efficient Architecture Design in Information Service Infrastructure</h4>
+                            <p class="text-sm text-gray-600 mb-2">
+                                Salami, Z.A., Bhaskaran, B., Bella Mary, I.T., Solijon ugli, I.S., Sripavithra, C.K., & Kalidoss, D. — Islamic University in Najaf, AMET University, Karunya Institute of Technology and Sciences
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag">Architecture Design</span>
+                                <span class="tag">Information Services</span>
+                                <span class="tag">Infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Citation Note -->
+            <div class="mt-8 p-6 bg-emerald-50 rounded-xl border border-emerald-100 fade-in">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                        <i class="fas fa-quote-left text-emerald-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Academic Integrity Notice</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            All research papers and sources cited above have been reviewed and analyzed to compile this comprehensive survey on energy-efficient practices in data centers. This capstone project adheres to academic standards and proper citation guidelines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero-bg py-16">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-in">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+                Building a Sustainable Digital Future
+            </h2>
+            <p class="text-white/80 mb-8 max-w-2xl mx-auto">
+                The journey towards energy-efficient data centers is not just a technical challenge—it's a global imperative for a sustainable future.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <div class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white/15 border border-white/20 text-white text-sm">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Innovation
+                </div>
+                <div class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white/15 border border-white/20 text-white text-sm">
+                    <i class="fas fa-users mr-2"></i>
+                    Collaboration
+                </div>
+                <div class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white/15 border border-white/20 text-white text-sm">
+                    <i class="fas fa-leaf mr-2"></i>
+                    Sustainability
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center">
+                            <i class="fas fa-leaf text-white"></i>
+                        </div>
+                        <span class="font-semibold text-lg">GreenDC</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        A comprehensive survey of energy-efficient practices in data centers around the world.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#introduction" class="hover:text-emerald-400 transition">Introduction</a></li>
+                        <li><a href="#practices" class="hover:text-emerald-400 transition">Global Practices</a></li>
+                        <li><a href="#regions" class="hover:text-emerald-400 transition">World Regions</a></li>
+                        <li><a href="#metrics" class="hover:text-emerald-400 transition">Key Metrics</a></li>
+                        <li><a href="#trends" class="hover:text-emerald-400 transition">Benefits & Trends</a></li>
+                        <li><a href="#references" class="hover:text-emerald-400 transition">References</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Academic Project</h4>
+                    <p class="text-gray-400 text-sm mb-4">
+                        This website is part of a Green Computing capstone project.
+                    </p>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-university text-emerald-500"></i>
+                            <span>Capstone Project 2026</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-book text-emerald-500"></i>
+                            <span>Green Computing Course</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">
+                    © 2026 Green Computing Capstone Project. For Academic Use Only.
+                </p>
+                <div class="flex items-center space-x-2 mt-4 md:mt-0 text-gray-500 text-sm">
+                    <span>Built with</span>
+                    <i class="fas fa-heart text-red-500"></i>
+                    <span>for sustainability</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-emerald-600 text-white shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-emerald-700 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const navBrand = navbar.querySelector('.nav-brand');
+        const navIcon = navbar.querySelector('.fa-leaf').parentElement;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-sm', 'nav-scrolled');
+                navBrand.classList.remove('text-white');
+                navBrand.classList.add('text-gray-800');
+                navIcon.classList.remove('bg-white/20');
+                navIcon.classList.add('bg-emerald-600');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-sm', 'nav-scrolled');
+                navBrand.classList.add('text-white');
+                navBrand.classList.remove('text-gray-800');
+                navIcon.classList.add('bg-white/20');
+                navIcon.classList.remove('bg-emerald-600');
+            }
+        });
+
+        // Fade in on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Back to top
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = navbar.offsetHeight;
+                    window.scrollTo({
+                        top: target.offsetTop - navHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
